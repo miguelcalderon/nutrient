@@ -1,0 +1,31 @@
+<div
+  #dragDropArea
+  (click)="!file() && fileInput.click()"
+  (dragenter)="onDragEnter($event)"
+  (dragleave)="onDragLeave($event)"
+  (dragover)="onDragOver($event)"
+  (drop)="onDrop($event)"
+  class="@container flex flex-col justify-center bg-blue-50 rounded-xl p-4 mb-4 transition-colors h-1/5 border border-dashed"
+  id="dragarea">
+  <input
+    #fileInput
+    (change)="onFileInputChanged($event)"
+    [accept]="supportedExtensions"
+    [hidden]="true"
+    type="file"
+  />
+  @if (file()) {
+    <div class="flex items-center shadow-lg rounded-lg p-3 my-3 text-sm bg-white">
+      <div class="w-full flex place-items-center">
+        <span class="mr-auto break-all">{{ file()?.name ?? '' }}</span>
+        <button (click)="clearSelectedFile($event)" class="w-6 h-6 cursor-pointer">x</button>
+      </div>
+    </div>
+  } @else {
+    <div class="cursor-pointer">
+      <div class="text-center py-2 text-2xl">Upload File</div>
+      <div class="text-center py-2 text-sm">Click or Drag and Drop</div>
+    </div>
+  }
+</div>
+<div id="nutrient-container" class="w-full h-full relative"></div>
